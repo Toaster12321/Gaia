@@ -14,6 +14,7 @@ public class CutsceneManager : MonoBehaviour
     [SerializeField] private TMP_Text characterNamePlate;
     [SerializeField] private TMP_Text dialogueText;
     public static event Action cutsceneFinished;
+    public static event Action<bool> cameraSwitchRequested;
     public static CutsceneManager instance;
 
     public bool cutsceneActive = false;
@@ -21,8 +22,6 @@ public class CutsceneManager : MonoBehaviour
 
     [Header("Note UI Elements")]
     [SerializeField] private GameObject noteUI;
-
-    private float charsPerSecond = 10f;
 
     private List<DialogueLines> currentLines;
     private int currentLineIndex;
@@ -78,7 +77,7 @@ public class CutsceneManager : MonoBehaviour
         }
     }
 
-    public void StartCutscene(List<DialogueLines> dialogueLines,float _timeDelay)
+    public void StartCutscene(List<DialogueLines> dialogueLines, float _timeDelay)
     {
         if (dialogueLines == null || dialogueLines.Count == 0)
             return;
@@ -105,17 +104,21 @@ public class CutsceneManager : MonoBehaviour
     private void ShowCurrentLine()
     {
         DialogueLines currentDialogue = currentLines[currentLineIndex];
-
+        float textSpeed = currentDialogue.textSpeed;
         characterNamePlate.text = currentDialogue.characterName.ToString();
         fullLineText = currentDialogue.lineText;
+        bool cameraSwitch = currentDialogue.cameraSwitchOnLine;
 
         if (typingRoutine != null)
             StopCoroutine(typingRoutine);
 
-        typingRoutine = StartCoroutine(TypeLine());
+        if (cameraSwitch)
+            cameraSwitchRequested?.Invoke(true);
+
+        typingRoutine = StartCoroutine(TypeLine(textSpeed));
     }
 
-    private IEnumerator TypeLine()
+    private IEnumerator TypeLine(float textSpeed)
     {
         textActive = true;
         dialogueText.text = "";
@@ -123,7 +126,7 @@ public class CutsceneManager : MonoBehaviour
         foreach (char character in fullLineText)
         {
             dialogueText.text += character;
-            yield return new WaitForSeconds(1f / charsPerSecond);
+            yield return new WaitForSeconds(1f / textSpeed);
         }
 
         textActive = false;

@@ -10,9 +10,11 @@ public class CutsceneActivator : MonoBehaviour
     [SerializeField] private float timeDelay = 0f;
 
     [Header ("Camera Settings")]
-    [SerializeField] private bool cameraSwitches = false;
+    [SerializeField] private bool cameraSwitchOnStart = false;
     [SerializeField] private Camera originalCamera;
-    [SerializeField] private Camera newCamera;
+    [SerializeField] private Camera secondCamera;
+    [SerializeField] private bool secondCameraSwitch = false;
+    [SerializeField] private Camera thirdCamera;
 
     [Header("Object Hide Settings")]
     [SerializeField] private bool hideObjectAfter = false;
@@ -22,6 +24,13 @@ public class CutsceneActivator : MonoBehaviour
     [SerializeField] private bool showPlayerAfter = false;
 
 
+    private void Start()
+    {
+        if (cameraSwitchOnStart)
+            secondCamera.enabled = false;
+        if (secondCameraSwitch)
+            thirdCamera.enabled = false;
+    }
 
     private bool hasPlayedOnce = false;
 
@@ -35,7 +44,7 @@ public class CutsceneActivator : MonoBehaviour
             return;
 
 
-        if (cameraSwitches)
+        if (cameraSwitchOnStart)
              SwitchCameras(true);
 
         if (cutsceneManager != null )
@@ -49,12 +58,21 @@ public class CutsceneActivator : MonoBehaviour
     private void SwitchCameras(bool useNewCamera)
     {
         originalCamera.enabled = !useNewCamera;
-        newCamera.enabled = useNewCamera;
+        secondCamera.enabled = useNewCamera;
+    }
+
+    public void SwitchCameraOnLine(bool useNewCamera)
+    {
+        secondCamera.enabled = !useNewCamera;
+        thirdCamera.enabled = useNewCamera;
     }
 
     private void OnCutsceneFinished()
     {
-        SwitchCameras(false);
+        if (cameraSwitchOnStart)
+            SwitchCameras(false);
+        if (secondCameraSwitch)
+            SwitchCameraOnLine(false);
         EnemyManager.instance.PauseEnemies(false);
     }
 
@@ -70,7 +88,7 @@ public class CutsceneActivator : MonoBehaviour
 
     private void OnEnable()
     {
-        if (cameraSwitches)
+        if (cameraSwitchOnStart)
         {
             CutsceneManager.cutsceneFinished += OnCutsceneFinished;
         }
@@ -82,11 +100,15 @@ public class CutsceneActivator : MonoBehaviour
         {
             CutsceneManager.cutsceneFinished += ShowPlayerAfter;
         }
+        if(secondCameraSwitch)
+        {
+            CutsceneManager.cameraSwitchRequested += SwitchCameraOnLine;
+        }
     }
 
     private void OnDisable()
     {
-        if (cameraSwitches)
+        if (cameraSwitchOnStart)
         {
             CutsceneManager.cutsceneFinished -= OnCutsceneFinished;
         }

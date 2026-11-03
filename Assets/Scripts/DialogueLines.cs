@@ -5,12 +5,14 @@ using System.Collections.Generic;
 public class DialogueLines
 {
     public string lineText = "";
+    public float textSpeed = 20f;
     public CharacterName characterName;
     public enum CharacterName
     {
         GunGuy,
         MC,
-        NPC
+        NPC,
+        Phone
     }
-
+    public bool cameraSwitchOnLine = false;
 }

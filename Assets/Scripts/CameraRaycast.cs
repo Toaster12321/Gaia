@@ -32,11 +32,11 @@ public class CameraRaycast : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hitObject, interactDistance, interactLayer))
         {
-            InteractObject interactableObject = hitObject.collider.GetComponentInParent<InteractObject>(); //get an object that has the open close script
+            InteractObject interactableObject = hitObject.collider.GetComponentInParent<InteractObject>(); //get an object that has the interact script
 
             if (interactableObject != null)
             {
-                currentObject = interactableObject; //set it the current object
+                currentObject = interactableObject; //set it to the current object
   
                 UIManager.interactText = interactableObject.GetInteractText();//turn on UI and show text
                 UIManager.uiActive = true;
