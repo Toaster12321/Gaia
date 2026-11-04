@@ -26,9 +26,9 @@ public class CutsceneActivator : MonoBehaviour
 
     private void Start()
     {
-        if (cameraSwitchOnStart)
+        if (secondCamera != null)
             secondCamera.enabled = false;
-        if (secondCameraSwitch)
+        if (thirdCamera != null)
             thirdCamera.enabled = false;
     }
 
@@ -50,7 +50,7 @@ public class CutsceneActivator : MonoBehaviour
         if (cutsceneManager != null )
         {
             hasPlayedOnce = true;
-            cutsceneManager.StartCutscene(dialogueLines, timeDelay);
+            cutsceneManager.StartCutscene(this, dialogueLines, timeDelay);
             EnemyManager.instance.PauseEnemies(true);
         }
     }
@@ -61,18 +61,29 @@ public class CutsceneActivator : MonoBehaviour
         secondCamera.enabled = useNewCamera;
     }
 
-    public void SwitchCameraOnLine(bool useNewCamera)
+    public void SwitchCameraOnLine(CutsceneActivator targetActivator, bool useNewCamera)
     {
+        if (targetActivator != this)
+            return;
+
         secondCamera.enabled = !useNewCamera;
         thirdCamera.enabled = useNewCamera;
     }
 
     private void OnCutsceneFinished()
     {
-        if (cameraSwitchOnStart)
-            SwitchCameras(false);
-        if (secondCameraSwitch)
-            SwitchCameraOnLine(false);
+        if (secondCamera != null && secondCamera.enabled)
+        {
+            originalCamera.enabled = true;
+            secondCamera.enabled = false;
+        }
+        if (thirdCamera != null && thirdCamera.enabled)
+        {
+            originalCamera.enabled = true;
+            thirdCamera.enabled = false;
+        }
+            
+
         EnemyManager.instance.PauseEnemies(false);
     }
 
@@ -119,6 +130,10 @@ public class CutsceneActivator : MonoBehaviour
         if (showPlayerAfter)
         {
             CutsceneManager.cutsceneFinished -= ShowPlayerAfter;
+        }
+        if (secondCameraSwitch)
+        {
+            CutsceneManager.cameraSwitchRequested -= SwitchCameraOnLine;
         }
     }
 

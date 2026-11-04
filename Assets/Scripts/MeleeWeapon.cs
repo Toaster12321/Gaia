@@ -84,7 +84,7 @@ public class MeleeWeapon : MonoBehaviour
     }
 
 
-private void OnTriggerEnter(Collider other) //when the collider connects with the enemy -> inflict damage
+    private void OnTriggerEnter(Collider other) //when the collider connects with the enemy -> inflict damage
     {
         EnemyStateMachine enemy = other.GetComponentInParent<EnemyStateMachine>();
         if (enemy)

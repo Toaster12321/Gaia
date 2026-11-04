@@ -18,6 +18,7 @@ public class EnemyStateAttack : EnemyState
     private bool _jumpFinished = false;
     private bool _rotatedTowardsPlayer = false;
     private bool _hasntAttackedYet = true;
+    private Coroutine _jumpRoutine;
 
     private LayerMask obstacleLayerMask = LayerMask.GetMask("WhatIsWall", "Shrubbery"); //cant jump over walls or shrubbery
     public EnemyStateAttack( EnemyStateContext context, EnemyStateMachine.EEnemyState estate) : base(context, estate)
@@ -46,7 +47,7 @@ public class EnemyStateAttack : EnemyState
 
         if (Context.EnemyType == EnemyStateMachine.EnemyType.MushroomSpider)
         {
-            Context.EnemyStateMachine.StartCoroutine(JumpAttack());
+            _jumpRoutine = Context.EnemyStateMachine.StartCoroutine(JumpAttack());
             Context.Animator.SetBool("inAttack", true); //prevents switching back to idle via chase state
         }
 
@@ -56,6 +57,13 @@ public class EnemyStateAttack : EnemyState
     {
         if (Context.EnemyType == EnemyStateMachine.EnemyType.Scab || Context.EnemyType == EnemyStateMachine.EnemyType.MushroomSpider)
             Context.Agent.isStopped = false; //allow agent movement again
+
+        if (_jumpRoutine != null)
+        {
+            Context.EnemyStateMachine.StopCoroutine(_jumpRoutine);
+            _jumpRoutine = null;
+        }
+
 
         Context.Animator.SetBool("attacking", false);
     }

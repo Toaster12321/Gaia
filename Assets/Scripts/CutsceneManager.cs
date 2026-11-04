@@ -14,7 +14,7 @@ public class CutsceneManager : MonoBehaviour
     [SerializeField] private TMP_Text characterNamePlate;
     [SerializeField] private TMP_Text dialogueText;
     public static event Action cutsceneFinished;
-    public static event Action<bool> cameraSwitchRequested;
+    public static event Action<CutsceneActivator, bool> cameraSwitchRequested;
     public static CutsceneManager instance;
 
     public bool cutsceneActive = false;
@@ -31,6 +31,7 @@ public class CutsceneManager : MonoBehaviour
     private bool textActive = false;
     private bool showingNote = false;
     private string fullLineText;
+    private CutsceneActivator currentActivator;
 
     private void Awake()
     {
@@ -77,11 +78,12 @@ public class CutsceneManager : MonoBehaviour
         }
     }
 
-    public void StartCutscene(List<DialogueLines> dialogueLines, float _timeDelay)
+    public void StartCutscene(CutsceneActivator activator, List<DialogueLines> dialogueLines, float _timeDelay)
     {
         if (dialogueLines == null || dialogueLines.Count == 0)
             return;
 
+        currentActivator = activator;
         currentLines = dialogueLines;
         currentLineIndex = 0;
         dialogueUI.SetActive(false);
@@ -113,7 +115,7 @@ public class CutsceneManager : MonoBehaviour
             StopCoroutine(typingRoutine);
 
         if (cameraSwitch)
-            cameraSwitchRequested?.Invoke(true);
+            cameraSwitchRequested?.Invoke(currentActivator, true);
 
         typingRoutine = StartCoroutine(TypeLine(textSpeed));
     }

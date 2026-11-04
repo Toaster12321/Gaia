@@ -12,7 +12,8 @@ public class DialogueLines
         GunGuy,
         MC,
         NPC,
-        Phone
+        Phone,
+        Unknown
     }
     public bool cameraSwitchOnLine = false;
 }
