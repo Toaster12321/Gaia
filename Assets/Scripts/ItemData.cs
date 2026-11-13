@@ -15,7 +15,8 @@ public class ItemData : ScriptableObject
     public enum ItemType
     {
         Weapon,
-        Consumable
+        Consumable,
+        Utility
     }
 }
 

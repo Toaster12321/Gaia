@@ -44,6 +44,8 @@ public class InventoryManager : MonoBehaviour
     private Vector2Int originalItemPosition = new Vector2Int();
     private ItemGrid lastUsedGrid; //always store the last grid
     public static InventoryManager instance;
+    public static event Action flashlightEquipped;
+
 
     private void Awake()
     {
@@ -215,6 +217,9 @@ public class InventoryManager : MonoBehaviour
         InventoryItem inventoryItem = Instantiate(itemPrefab).GetComponent<InventoryItem>();
         inventoryItem.Set(itemData);
         InsertItem(inventoryItem);
+
+        if (itemData.itemID.Equals("flashlight"))
+            flashlightEquipped?.Invoke();
     }
 
     public bool CheckIfItemInInventory(ItemData item) //checks if an item is in inventory, reference from itemGrid
