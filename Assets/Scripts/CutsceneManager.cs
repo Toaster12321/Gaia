@@ -13,7 +13,7 @@ public class CutsceneManager : MonoBehaviour
     [SerializeField] private GameObject dialogueUI;
     [SerializeField] private TMP_Text characterNamePlate;
     [SerializeField] private TMP_Text dialogueText;
-    public static event Action cutsceneFinished;
+    public static event Action<CutsceneActivator> cutsceneFinished;
     public static event Action<CutsceneActivator, bool> cameraSwitchRequested;
     public static CutsceneManager instance;
 
@@ -89,6 +89,7 @@ public class CutsceneManager : MonoBehaviour
         dialogueUI.SetActive(false);
         FirstPersonController.instance.canMove = false;
         FirstPersonController.instance.StopWalkingSFX();
+        EnemyManager.instance.PauseEnemies(true);
 
         StartCoroutine(BeginCutscene(_timeDelay));
     }
@@ -166,10 +167,12 @@ public class CutsceneManager : MonoBehaviour
     private void EndCutscene()
     {
         PauseManager.instance.UnpauseDuringText();
+        EnemyManager.instance.PauseEnemies(false);
         cutsceneActive = false;
         currentLines = null;
         dialogueUI.SetActive(false);
-        cutsceneFinished?.Invoke();
+        cutsceneFinished?.Invoke(currentActivator);
+        currentActivator = null;
         StopAllCoroutines();
     }
 

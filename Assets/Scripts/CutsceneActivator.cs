@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class CutsceneActivator : MonoBehaviour
@@ -8,6 +10,11 @@ public class CutsceneActivator : MonoBehaviour
     [SerializeField] private CutsceneManager cutsceneManager;
     [SerializeField] private bool playOnlyOnce = true;
     [SerializeField] private float timeDelay = 0f;
+
+    [Header("Requirement Settings")]
+    [SerializeField] private bool itemNeeded = false;
+    [SerializeField] private ItemData requiredItem;
+    [SerializeField] private Pushback pushbackScript;
 
     [Header ("Camera Settings")]
     [SerializeField] private bool cameraSwitchOnStart = false;
@@ -50,8 +57,7 @@ public class CutsceneActivator : MonoBehaviour
         if (cutsceneManager != null )
         {
             hasPlayedOnce = true;
-            cutsceneManager.StartCutscene(this, dialogueLines, timeDelay);
-            EnemyManager.instance.PauseEnemies(true);
+            cutsceneManager.StartCutscene(this, dialogueLines, timeDelay);   
         }
     }
 
@@ -70,8 +76,11 @@ public class CutsceneActivator : MonoBehaviour
         thirdCamera.enabled = useNewCamera;
     }
 
-    private void OnCutsceneFinished()
+    private void OnCutsceneFinished(CutsceneActivator targetActivator)
     {
+        if (targetActivator != this)
+            return;
+
         if (secondCamera != null && secondCamera.enabled)
         {
             originalCamera.enabled = true;
@@ -83,26 +92,34 @@ public class CutsceneActivator : MonoBehaviour
             thirdCamera.enabled = false;
         }
             
-
-        EnemyManager.instance.PauseEnemies(false);
+        if (itemNeeded)
+        {
+            Debug.Log($"Teleport issued by: {name} (ID {GetEntityId()})", this);
+            print("Teleporting player back to" + pushbackScript.playerPosition);
+            FirstPersonController.instance.Teleport(pushbackScript.playerPosition);
+            print("Player at " + FirstPersonController.instance.transform.position);
+        }
     }
 
-    private void HideObject()
+    private void HideObject(CutsceneActivator targetActivator)
     {
+        if (targetActivator != this)
+            return;
+
         objectToHide.SetActive(false);
     }
 
-    private void ShowPlayerAfter()
+    private void ShowPlayerAfter(CutsceneActivator targetActivator)
     {
+        if (targetActivator != this)
+            return;
+
         FirstPersonController.instance.HidePlayer(false);
     }
 
     private void OnEnable()
     {
-        if (cameraSwitchOnStart)
-        {
-            CutsceneManager.cutsceneFinished += OnCutsceneFinished;
-        }
+        CutsceneManager.cutsceneFinished += OnCutsceneFinished;
         if (hideObjectAfter)
         {
             CutsceneManager.cutsceneFinished += HideObject;
@@ -119,10 +136,7 @@ public class CutsceneActivator : MonoBehaviour
 
     private void OnDisable()
     {
-        if (cameraSwitchOnStart)
-        {
-            CutsceneManager.cutsceneFinished -= OnCutsceneFinished;
-        }
+        CutsceneManager.cutsceneFinished -= OnCutsceneFinished;
         if (hideObjectAfter)
         {
             CutsceneManager.cutsceneFinished -= HideObject;
@@ -136,5 +150,4 @@ public class CutsceneActivator : MonoBehaviour
             CutsceneManager.cameraSwitchRequested -= SwitchCameraOnLine;
         }
     }
-
 }

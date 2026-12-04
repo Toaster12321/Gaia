@@ -41,7 +41,6 @@ public class EnemyManager : MonoBehaviour
 
     public void PauseEnemies(bool paused)
     {
-        print(enemyList);
         foreach (GameObject enemy in enemyList)
         {
             if (enemy != null)

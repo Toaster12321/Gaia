@@ -184,6 +184,18 @@ public class FirstPersonController : MonoBehaviour
         }
     }
 
+    public void Teleport(Vector3 position)
+    {
+        transform.position = position;
+
+        moveDirection = Vector3.zero;
+        currentInput = Vector2.zero;
+        dashTime = 0f;
+        isDashing = false;
+
+        Physics.SyncTransforms();
+    }
+
     private void OnEnable() //enable controls
     {
         moveInput.action.Enable();
