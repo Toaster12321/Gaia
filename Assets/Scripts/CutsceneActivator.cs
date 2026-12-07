@@ -6,6 +6,7 @@ using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class CutsceneActivator : MonoBehaviour
 {
+    [SerializeField] private string cutsceneID;
     [SerializeField] private List<DialogueLines> dialogueLines;
     [SerializeField] private CutsceneManager cutsceneManager;
     [SerializeField] private bool playOnlyOnce = true;
@@ -15,6 +16,7 @@ public class CutsceneActivator : MonoBehaviour
     [SerializeField] private bool itemNeeded = false;
     [SerializeField] private ItemData requiredItem;
     [SerializeField] private Pushback pushbackScript;
+    [SerializeField] private bool destoryAfterSeen = false;
 
     [Header ("Camera Settings")]
     [SerializeField] private bool cameraSwitchOnStart = false;
@@ -37,6 +39,11 @@ public class CutsceneActivator : MonoBehaviour
             secondCamera.enabled = false;
         if (thirdCamera != null)
             thirdCamera.enabled = false;
+        if (CutsceneManager.instance.finishedCutsceneList.Contains(cutsceneID) && destoryAfterSeen)
+        {
+            Destroy(gameObject);
+            return;
+        }
     }
 
     private bool hasPlayedOnce = false;
@@ -47,18 +54,28 @@ public class CutsceneActivator : MonoBehaviour
         if (_player == null)
             return;
 
+        if (itemNeeded) //destroy blocking cutscene if item is already in inventory
+        {
+            if (InventoryManager.instance.CheckIfItemInInventory(requiredItem))
+            {
+                Destroy(gameObject);
+                return;
+            }
+        }
+
         if (playOnlyOnce && hasPlayedOnce)
             return;
 
 
         if (cameraSwitchOnStart)
-             SwitchCameras(true);
+            SwitchCameras(true);
 
-        if (cutsceneManager != null )
+        if (cutsceneManager != null)
         {
             hasPlayedOnce = true;
-            cutsceneManager.StartCutscene(this, dialogueLines, timeDelay);   
+            cutsceneManager.StartCutscene(this, dialogueLines, timeDelay);
         }
+
     }
 
     private void SwitchCameras(bool useNewCamera)
@@ -81,6 +98,9 @@ public class CutsceneActivator : MonoBehaviour
         if (targetActivator != this)
             return;
 
+        if (!CutsceneManager.instance.finishedCutsceneList.Contains(cutsceneID)) //marks enemy as killed for save file
+            CutsceneManager.instance.finishedCutsceneList.Add(cutsceneID);
+
         if (secondCamera != null && secondCamera.enabled)
         {
             originalCamera.enabled = true;
@@ -94,10 +114,13 @@ public class CutsceneActivator : MonoBehaviour
             
         if (itemNeeded)
         {
-            Debug.Log($"Teleport issued by: {name} (ID {GetEntityId()})", this);
-            print("Teleporting player back to" + pushbackScript.playerPosition);
+            if (InventoryManager.instance.CheckIfItemInInventory(requiredItem))
+            {
+                playOnlyOnce = true;
+                return;
+            }
+
             FirstPersonController.instance.Teleport(pushbackScript.playerPosition);
-            print("Player at " + FirstPersonController.instance.transform.position);
         }
     }
 

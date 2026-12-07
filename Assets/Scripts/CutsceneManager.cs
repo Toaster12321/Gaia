@@ -16,12 +16,14 @@ public class CutsceneManager : MonoBehaviour
     public static event Action<CutsceneActivator> cutsceneFinished;
     public static event Action<CutsceneActivator, bool> cameraSwitchRequested;
     public static CutsceneManager instance;
+    public List<string> finishedCutsceneList = new List<string>(); //stores which cutscenes have been seen in game
 
     public bool cutsceneActive = false;
 
 
     [Header("Note UI Elements")]
     [SerializeField] private GameObject noteUI;
+
 
     private List<DialogueLines> currentLines;
     private int currentLineIndex;
@@ -35,6 +37,8 @@ public class CutsceneManager : MonoBehaviour
 
     private void Awake()
     {
+        GameManager.Instance.CutsceneManager = this;
+
         if (instance == null)
         {
             instance = this;
@@ -190,4 +194,28 @@ public class CutsceneManager : MonoBehaviour
         PauseManager.instance.UnpauseDuringText();
     }
 
+    public void Save(ref CutsceneSaveData data)
+    {
+        data.destroyedCutscenes.Clear(); //clear previous list then append to save data
+
+        foreach (string cutsceneID in finishedCutsceneList)
+        {
+            data.destroyedCutscenes.Add(cutsceneID);
+        }
+    }
+
+    public void Load(CutsceneSaveData data)
+    {
+        foreach (string cutsceneID in data.destroyedCutscenes) //store data from saved list to in-game cutscene list
+        {
+            if (!finishedCutsceneList.Contains(cutsceneID))
+                finishedCutsceneList.Add(cutsceneID);
+        }
+    }
+}
+
+[System.Serializable] //class that stores killedEnemies list to be translated to JSON
+public class CutsceneSaveData
+{
+    public List<string> destroyedCutscenes = new List<string>();
 }

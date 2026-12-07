@@ -29,6 +29,7 @@ public class GameManager : MonoBehaviour
     public InventoryManager InventoryManager { get; set; }
     public EnemyManager EnemyManager { get; set; }
     public SpawnManager SpawnManager { get; set; }
+    public CutsceneManager CutsceneManager { get; set; }
 
     public void Awake()
     {

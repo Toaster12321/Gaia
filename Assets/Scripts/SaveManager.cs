@@ -12,6 +12,7 @@ public class SaveManager
         public InventorySaveData InventoryData;
         public EnemySaveData EnemyData;
         public SceneSaveData SceneData;
+        public CutsceneSaveData CutsceneData;
     }
 
     public static string SaveFileName()
@@ -39,8 +40,8 @@ public class SaveManager
         GameManager.Instance.FirstPersonController.Save(ref _saveData.PlayerData); //call save function from each class
         GameManager.Instance.InventoryManager.Save(ref _saveData.InventoryData);
         GameManager.Instance.EnemyManager.Save(ref _saveData.EnemyData);
-        Debug.Log(GameManager.Instance.SpawnManager);
         GameManager.Instance.SpawnManager.Save(ref _saveData.SceneData);
+        GameManager.Instance.CutsceneManager.Save(ref _saveData.CutsceneData);
     }
 
     public static void Load()

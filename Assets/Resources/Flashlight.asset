@@ -15,7 +15,7 @@ MonoBehaviour:
   width: 1
   height: 1
   itemName: Flashlight
-  itemDesc: Pocket light
+  itemDesc: Pocket light with a crack in the center, still functional
   itemIcon: {fileID: 21300000, guid: e1ccfc05fe588134294c3f1c775999bf, type: 3}
   pauseDisplayIcon: {fileID: 21300000, guid: aca20b8b93b98804c93d70fa655e6116, type: 3}
   itemID: flashlight
