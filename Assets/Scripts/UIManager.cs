@@ -28,7 +28,7 @@ public class UIManager : MonoBehaviour
         instance = this;
         _menuOpenAction = FirstPersonController.playerInput.actions["OpenMenu"];
         _menuCloseAction = FirstPersonController.playerInput.actions["CloseMenu"];
-        cutsceneManager = CutsceneManager.instance;
+        cutsceneManager = FindAnyObjectByType<CutsceneManager>();
     }
     private void Start()
     {
@@ -49,17 +49,6 @@ public class UIManager : MonoBehaviour
             interactTextBox.SetActive(false);
             interactionCrosshair.SetActive(false);
         }
-
-        //PAUSE MENU FUNCTIONS
-        if (!PauseManager.instance.isPaused && (cutsceneManager.cutsceneActive != true))
-            _menuOpenAction.performed += ctx => PauseGame();
-        else
-            _menuOpenAction.performed -= ctx => PauseGame();
-
-        if (PauseManager.instance.isPaused)
-            _menuCloseAction.performed += ctx => UnpauseGame();
-        else
-            _menuCloseAction.performed -= ctx => UnpauseGame();
 
     }
 
@@ -88,5 +77,32 @@ public class UIManager : MonoBehaviour
         interactionCrosshair.SetActive(false);
         pauseMenu.SetActive(false);
         print("hiding Pause menu");
+    }
+
+    private void OnMenuOpen(InputAction.CallbackContext ctx)
+    {
+        Debug.Log("menu open performed");
+        if (!PauseManager.instance.isPaused && (cutsceneManager.cutsceneActive != true))
+            PauseGame();
+    }
+
+    private void OnMenuClose(InputAction.CallbackContext ctx)
+    {
+        Debug.Log("menu closed performed");
+        if (PauseManager.instance.isPaused)
+            UnpauseGame();
+    }
+
+
+    private void OnEnable()
+    {
+        _menuOpenAction.performed += OnMenuOpen;
+        _menuCloseAction.performed += OnMenuClose;
+    }
+
+    private void OnDisable()
+    {
+        _menuOpenAction.performed -= OnMenuOpen;
+        _menuCloseAction.performed -= OnMenuClose;
     }
 }

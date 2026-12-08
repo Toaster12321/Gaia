@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PauseManager : MonoBehaviour
 {
@@ -16,6 +17,12 @@ public class PauseManager : MonoBehaviour
         }
 
         instance = this;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void Start()
+    {
+        UnpauseGame();
     }
 
     public void PauseGame()
@@ -33,6 +40,7 @@ public class PauseManager : MonoBehaviour
         isPaused = false;
         Time.timeScale = 1f;
         FirstPersonController.instance.canMove = true;
+        FirstPersonController.playerInput.ActivateInput();
         FirstPersonController.playerInput.SwitchCurrentActionMap("Player");//switch back to overworld controls
         AudioListener.pause = false;
     }
@@ -52,4 +60,11 @@ public class PauseManager : MonoBehaviour
         FirstPersonController.instance.canMove = true; //prevent all movement in input script
         FirstPersonController.playerInput.SwitchCurrentActionMap("Player"); //switch to UI controls
     }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        UnpauseGame();
+    }
+
+    
 }

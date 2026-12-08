@@ -55,6 +55,8 @@ public class CutsceneManager : MonoBehaviour
         clickAction = FirstPersonController.playerInput.actions["Click"];
         dialogueUI.SetActive(false); //hide UI
         noteUI.SetActive(false);
+        showingNote = false;
+        PauseManager.instance.UnpauseDuringText();
     }
 
     private void Update()

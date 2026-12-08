@@ -67,7 +67,9 @@ public class SaveManager
         GameManager.Instance.FirstPersonController.Load(_saveData.PlayerData); //call each classes' load function
         GameManager.Instance.InventoryManager.Load(_saveData.InventoryData);
         GameManager.Instance.EnemyManager.Load(_saveData.EnemyData);
-        GameManager.Instance.CutsceneManager.Load(_saveData.CutsceneData);
+
+        Cursor.lockState = CursorLockMode.Locked;//lock and hide cursor
+        Cursor.visible = false;
     }
 
     public void SaveGame()

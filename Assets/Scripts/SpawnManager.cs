@@ -7,6 +7,7 @@ public class SpawnManager : MonoBehaviour
     private Dictionary<string, Vector3> spawnLocations = new Dictionary <string, Vector3>();
 
     const string MAIN_SCENE = "MainScene";
+    const string INTRO_SCENE_ID = "SC_01";
 
     public static SpawnManager instance;
 
@@ -44,7 +45,7 @@ public class SpawnManager : MonoBehaviour
         {
             FirstPersonController.instance.transform.position = spawnPosition;
             print("spawning player");
-            if (scene.name == MAIN_SCENE)
+            if (scene.name == MAIN_SCENE && !CutsceneManager.instance.finishedCutsceneList.Contains(INTRO_SCENE_ID))
             {
                 FirstPersonController.instance.HidePlayer(true);
             }

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class FirstPersonController : MonoBehaviour
 {
@@ -29,6 +30,7 @@ public class FirstPersonController : MonoBehaviour
 
     private Camera playerCamera;
     private CharacterController characterController;
+    private AudioListener audioListener;
 
     private Vector3 moveDirection;
     private Vector2 currentInput;
@@ -38,9 +40,9 @@ public class FirstPersonController : MonoBehaviour
     private float dashTime = 0f;
     private float lastDashTime = -Mathf.Infinity;
 
-    [SerializeField] private InputActionReference moveInput; //references for input system controls
-    [SerializeField] private InputActionReference lookInput;
-    [SerializeField] private InputActionReference weaponSwitchInput;
+    private InputAction moveInput; //references for input system controls
+    private InputAction lookInput;
+    private InputAction weaponSwitchInput;
     [SerializeField] private SkinnedMeshRenderer[] renderers;
     private InputAction sprintAction;
 
@@ -48,12 +50,7 @@ public class FirstPersonController : MonoBehaviour
 
     void Awake()
     {
-        GameManager.Instance.FirstPersonController = this;
-        playerAnimator = GetComponentInChildren<Animator>();
-        playerInput = GetComponent<PlayerInput>(); 
-        playerCamera = GetComponentInChildren<Camera>(); //assign references
-        characterController = GetComponent<CharacterController>();
-        sprintAction = playerInput.actions["Sprint"];
+        Debug.Log($"Player created in scene: {gameObject.scene.name}", gameObject);
 
         if (instance != null && instance != this)
         {
@@ -63,8 +60,22 @@ public class FirstPersonController : MonoBehaviour
 
         instance = this;
 
+        GameManager.Instance.FirstPersonController = this;
+        playerAnimator = GetComponentInChildren<Animator>();
+        playerInput = GetComponent<PlayerInput>(); 
+        playerCamera = GetComponentInChildren<Camera>(); //assign references
+        characterController = GetComponent<CharacterController>();
+        sprintAction = playerInput.actions["Sprint"];
+        audioListener = GetComponentInChildren<AudioListener>();
+
+        moveInput = playerInput.actions["Move"];
+        lookInput = playerInput.actions["Look"];
+        weaponSwitchInput = playerInput.actions["WeaponSwitch"];
+
         Cursor.lockState = CursorLockMode.Locked;//lock and hide cursor
         Cursor.visible = false;
+
+        DontDestroyOnLoad(gameObject);
     }
 
     
@@ -87,7 +98,7 @@ public class FirstPersonController : MonoBehaviour
 
     private void HandleMovementInput()
     {
-        currentInput = (moveInput.action.ReadValue<Vector2>()).normalized * walkSpeed; //reads up,down,left,right movement for walk speed (normalize so diag movement isnt faster)
+        currentInput = (moveInput.ReadValue<Vector2>()).normalized * walkSpeed; //reads up,down,left,right movement for walk speed (normalize so diag movement isnt faster)
         if (sprintAction.IsPressed() && isDashing == false && !dashCoolingDown && currentInput != Vector2.zero)//while shift is held, dash cooldown is over and we are moving a direction
         {
             walking.pitch = 1.6f; //speed up playback if running
@@ -123,7 +134,7 @@ public class FirstPersonController : MonoBehaviour
 
     private void HandleMouseLook()
     {
-        cameraInput = lookInput.action.ReadValue<Vector2>();//reads mouse movement as vector2 for camera speed
+        cameraInput = lookInput.ReadValue<Vector2>();//reads mouse movement as vector2 for camera speed
 
         rotationX -= cameraInput.y * lookSpeedY; //rotates in the x direction along the y axis
         rotationX = Mathf.Clamp(rotationX, -UpperLockLimit, LowerLockLimit); //locks rotation x to -80 and 80 degrees
@@ -196,20 +207,28 @@ public class FirstPersonController : MonoBehaviour
         currentInput = Vector2.zero;
         dashTime = 0f;
         isDashing = false;
+        dashCoolingDown = false;
 
         Physics.SyncTransforms();
     }
 
     private void OnEnable() //enable controls
     {
-        moveInput.action.Enable();
-        lookInput.action.Enable();
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private void OnDisable() //disable controls
     {
-        moveInput.action.Disable();
-        lookInput.action.Disable();
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "MainMenu")
+            audioListener.enabled = false;
+        else
+            audioListener.enabled = true;
+
     }
 
     public void Save(ref PlayerSaveData data) //passes in reference, not copy, to read and write data
@@ -220,13 +239,8 @@ public class FirstPersonController : MonoBehaviour
     public void Load(PlayerSaveData data)
     {
         characterController.enabled = false; //loads player position and resets all movement variables
-        transform.position = data.position;
+        Teleport(data.position);
 
-        moveDirection = Vector3.zero;
-        currentInput = Vector2.zero;
-        dashTime = 0f;
-        isDashing = false;
-        dashCoolingDown = false;
         characterController.enabled = true;
     }
 
