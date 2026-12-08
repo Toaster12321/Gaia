@@ -55,10 +55,14 @@ public class FirstPersonController : MonoBehaviour
         characterController = GetComponent<CharacterController>();
         sprintAction = playerInput.actions["Sprint"];
 
-        if (instance == null)
+        if (instance != null && instance != this)
         {
-            instance = this;
+            Destroy(gameObject);
+            return;
         }
+
+        instance = this;
+
         Cursor.lockState = CursorLockMode.Locked;//lock and hide cursor
         Cursor.visible = false;
     }

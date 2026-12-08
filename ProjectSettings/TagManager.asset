@@ -7,6 +7,9 @@ TagManager:
   - Revolver
   - Knife
   - Enemy
+  - ItemImage
+  - ItemNameUI
+  - ItemDescUI
   layers:
   - Default
   - TransparentFX
@@ -25,7 +28,7 @@ TagManager:
   - ComputerUI
   - pp2
   - PlayerArmShadow
-  - 
+  - FlashlightCrack
   - 
   - 
   - 

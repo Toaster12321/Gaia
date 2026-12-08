@@ -1273,7 +1273,7 @@ GameObject:
   - component: {fileID: 12239737}
   - component: {fileID: 12239739}
   - component: {fileID: 12239738}
-  m_Layer: 7
+  m_Layer: 17
   m_Name: Crack (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4851,7 +4851,7 @@ Light:
   m_RenderMode: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 131063
   m_RenderingLayerMask: 1
   m_Lightmapping: 1
   m_LightShadowCasterMode: 0
@@ -14134,7 +14134,7 @@ GameObject:
   - component: {fileID: 204525009}
   - component: {fileID: 204525011}
   - component: {fileID: 204525010}
-  m_Layer: 7
+  m_Layer: 17
   m_Name: Crack (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32792,7 +32792,7 @@ Light:
   m_RenderMode: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 131063
   m_RenderingLayerMask: 1
   m_Lightmapping: 1
   m_LightShadowCasterMode: 0
@@ -35922,7 +35922,7 @@ GameObject:
   - component: {fileID: 519663553}
   m_Layer: 5
   m_Name: ItemImage
-  m_TagString: Untagged
+  m_TagString: ItemImage
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -39087,9 +39087,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 11500000, guid: 1e6021add3d94d745a4730b0c66cd8ce, type: 3}
+      - m_Target: {fileID: 1608736661}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: 
+        m_MethodName: SaveGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -41509,7 +41509,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8bd89ffb3e8b584b9648ab0ac7f8dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneActivator
-  cutsceneID: 
+  cutsceneID: SC_01
   dialogueLines:
   - lineText: Spawning
     textSpeed: 10
@@ -41525,7 +41525,7 @@ MonoBehaviour:
   itemNeeded: 0
   requiredItem: {fileID: 0}
   pushbackScript: {fileID: 0}
-  destoryAfterSeen: 0
+  destroyAfterSeen: 0
   cameraSwitchOnStart: 1
   originalCamera: {fileID: 963194227}
   secondCamera: {fileID: 2040169083}
@@ -47775,7 +47775,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8bd89ffb3e8b584b9648ab0ac7f8dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneActivator
-  cutsceneID: 
+  cutsceneID: PBC_01
   dialogueLines:
   - lineText: Ring Ring !
     textSpeed: 10
@@ -47799,7 +47799,7 @@ MonoBehaviour:
   itemNeeded: 0
   requiredItem: {fileID: 0}
   pushbackScript: {fileID: 0}
-  destoryAfterSeen: 0
+  destroyAfterSeen: 0
   cameraSwitchOnStart: 0
   originalCamera: {fileID: 0}
   secondCamera: {fileID: 0}
@@ -49151,7 +49151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8bd89ffb3e8b584b9648ab0ac7f8dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneActivator
-  cutsceneID: 
+  cutsceneID: EC_01
   dialogueLines:
   - lineText: I can't see a thing in here
     textSpeed: 20
@@ -49179,7 +49179,7 @@ MonoBehaviour:
   itemNeeded: 0
   requiredItem: {fileID: 0}
   pushbackScript: {fileID: 0}
-  destoryAfterSeen: 0
+  destroyAfterSeen: 0
   cameraSwitchOnStart: 1
   originalCamera: {fileID: 963194227}
   secondCamera: {fileID: 1865851826}
@@ -58414,7 +58414,7 @@ Light:
   m_RenderMode: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 131063
   m_RenderingLayerMask: 1
   m_Lightmapping: 1
   m_LightShadowCasterMode: 0
@@ -65193,7 +65193,7 @@ Light:
   m_RenderMode: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 131063
   m_RenderingLayerMask: 1
   m_Lightmapping: 1
   m_LightShadowCasterMode: 0
@@ -67609,7 +67609,6 @@ GameObject:
   - component: {fileID: 963194227}
   - component: {fileID: 963194226}
   - component: {fileID: 963194230}
-  - component: {fileID: 963194231}
   - component: {fileID: 963194232}
   m_Layer: 0
   m_Name: Main Camera
@@ -67713,25 +67712,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ed15a49ac43fef94485d1fd1bb13a584, type: 2}
   - {fileID: 11400000, guid: cd6398fa5029e7d4a908cabf25125def, type: 2}
   itemPrefab: {fileID: 7501536637557796131, guid: 65e3d4ae48be42c48a297c37a70fed95, type: 3}
-  canvasTransform: {fileID: 185945935}
-  uiManager: {fileID: 1220892484}
   inventoryGrid: {fileID: 1675031183}
   itemImage: {fileID: 519663553}
   itemName: {fileID: 2046519427}
   itemDesc: {fileID: 1348588569}
---- !u!114 &963194231
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 963194225}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 302053921ab114d49a2b89af961c86d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryHighlight
-  highlighter: {fileID: 2004749017}
 --- !u!114 &963194232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68844,7 +68828,7 @@ Light:
   m_RenderMode: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 131063
   m_RenderingLayerMask: 1
   m_Lightmapping: 1
   m_LightShadowCasterMode: 0
@@ -73236,7 +73220,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 48, y: -15.000122}
+  m_AnchoredPosition: {x: 48, y: -15.000183}
   m_SizeDelta: {x: 512.9075, y: 487.345}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1054522985
@@ -76941,9 +76925,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 11500000, guid: 1e6021add3d94d745a4730b0c66cd8ce, type: 3}
+      - m_Target: {fileID: 1608736661}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: 
+        m_MethodName: LoadGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -82214,7 +82198,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8bd89ffb3e8b584b9648ab0ac7f8dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneActivator
-  cutsceneID: 
+  cutsceneID: OOBC_01
   dialogueLines:
   - lineText: I dont see an end in sight...
     textSpeed: 20
@@ -82230,7 +82214,7 @@ MonoBehaviour:
   itemNeeded: 0
   requiredItem: {fileID: 0}
   pushbackScript: {fileID: 0}
-  destoryAfterSeen: 0
+  destroyAfterSeen: 0
   cameraSwitchOnStart: 1
   originalCamera: {fileID: 963194227}
   secondCamera: {fileID: 603460231}
@@ -83708,7 +83692,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1220892483}
-  - component: {fileID: 1220892484}
   - component: {fileID: 1220892485}
   - component: {fileID: 1220892486}
   - component: {fileID: 1220892488}
@@ -83737,23 +83720,6 @@ Transform:
   - {fileID: 1784449476}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1220892484
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1220892482}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e315286a97774804190ccd86048f485a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIManager
-  interactTextBox: {fileID: 1475275390}
-  interactionCrosshair: {fileID: 459973590}
-  pauseMenu: {fileID: 180754738}
-  cutsceneManager: {fileID: 1220892486}
-  inventoryOpen: 0
 --- !u!114 &1220892485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -84228,7 +84194,7 @@ GameObject:
   - component: {fileID: 1224180772}
   - component: {fileID: 1224180774}
   - component: {fileID: 1224180773}
-  m_Layer: 7
+  m_Layer: 17
   m_Name: Crack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -84462,13 +84428,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 1608736661}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: ReturnToTitle
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -92790,7 +92756,7 @@ GameObject:
   - component: {fileID: 1348588569}
   m_Layer: 5
   m_Name: ItemDesc
-  m_TagString: Untagged
+  m_TagString: ItemDescUI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -99703,7 +99669,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8bd89ffb3e8b584b9648ab0ac7f8dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CutsceneActivator
-  cutsceneID: 
+  cutsceneID: FRC_01
   dialogueLines:
   - lineText: It's too dark for me to go on...
     textSpeed: 20
@@ -99715,7 +99681,7 @@ MonoBehaviour:
   itemNeeded: 1
   requiredItem: {fileID: 11400000, guid: 7440436727455474d907ae30b4ff2c1a, type: 2}
   pushbackScript: {fileID: 1908455731}
-  destoryAfterSeen: 1
+  destroyAfterSeen: 0
   cameraSwitchOnStart: 0
   originalCamera: {fileID: 963194227}
   secondCamera: {fileID: 0}
@@ -103830,7 +103796,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1537233418
 RectTransform:
   m_ObjectHideFlags: 0
@@ -107027,7 +106993,7 @@ Light:
   m_RenderMode: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 131063
   m_RenderingLayerMask: 1
   m_Lightmapping: 1
   m_LightShadowCasterMode: 0
@@ -129060,7 +129026,7 @@ GameObject:
   - component: {fileID: 1905061331}
   - component: {fileID: 1905061333}
   - component: {fileID: 1905061332}
-  m_Layer: 7
+  m_Layer: 17
   m_Name: Crack (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -137176,6 +137142,8 @@ GameObject:
   - component: {fileID: 2004749017}
   - component: {fileID: 2004749019}
   - component: {fileID: 2004749018}
+  - component: {fileID: 2004749020}
+  - component: {fileID: 2004749021}
   m_Layer: 5
   m_Name: HighlightedGrid
   m_TagString: Untagged
@@ -137240,6 +137208,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2004749016}
   m_CullTransparentMesh: 1
+--- !u!114 &2004749020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2004749016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 302053921ab114d49a2b89af961c86d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryHighlight
+  highlighter: {fileID: 2004749017}
+--- !u!114 &2004749021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2004749016}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bc8e3aa5938ae6468218dc692c0e21a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DDOL
 --- !u!4 &2006083361 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8342552573485730736, guid: db4e6238c9726a043a609f201f42df6b, type: 3}
@@ -141730,7 +141723,7 @@ GameObject:
   - component: {fileID: 2046519427}
   m_Layer: 5
   m_Name: ItemName
-  m_TagString: Untagged
+  m_TagString: ItemNameUI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -147199,6 +147192,54 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 797738660174767251, guid: e5bdaf82691142c4984d9122cbd0459e, type: 3}
   m_PrefabInstance: {fileID: 2113487621}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2114275715
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2114275717}
+  - component: {fileID: 2114275716}
+  m_Layer: 0
+  m_Name: UIManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2114275716
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2114275715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e315286a97774804190ccd86048f485a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIManager
+  interactTextBox: {fileID: 1475275390}
+  interactionCrosshair: {fileID: 459973590}
+  pauseMenu: {fileID: 180754738}
+  inventoryOpen: 0
+--- !u!4 &2114275717
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2114275715}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 723.1801, y: 424.95688, z: -77.02368}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2116461698
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -150524,7 +150565,7 @@ Light:
   m_RenderMode: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 131063
   m_RenderingLayerMask: 1
   m_Lightmapping: 1
   m_LightShadowCasterMode: 0
@@ -152491,6 +152532,7 @@ SceneRoots:
   - {fileID: 1351135825}
   - {fileID: 47177695}
   - {fileID: 1608736662}
+  - {fileID: 2114275717}
   - {fileID: 1220892483}
   - {fileID: 185945935}
   - {fileID: 1137192894}

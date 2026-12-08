@@ -14,8 +14,13 @@ public class SpawnManager : MonoBehaviour
     {
         GameManager.Instance.SpawnManager = this;
 
-        if (instance == null)
-            instance = this;
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
     }
 
     private void Start()

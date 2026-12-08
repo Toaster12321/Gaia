@@ -6,8 +6,11 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Image = UnityEngine.UI.Image;
 using Random = UnityEngine.Random;
+using Scene = UnityEngine.SceneManagement.Scene;
 
 public class InventoryManager : MonoBehaviour
 {
@@ -28,8 +31,7 @@ public class InventoryManager : MonoBehaviour
 
     [SerializeField] List<ItemData> items;
     [SerializeField] GameObject itemPrefab;
-    [SerializeField] Transform canvasTransform;
-    [SerializeField] UIManager uiManager;
+    //[SerializeField] Transform canvasTransform;
 
     [Header("Save/Load Elements")] 
     [SerializeField] ItemGrid inventoryGrid;
@@ -38,8 +40,8 @@ public class InventoryManager : MonoBehaviour
     [SerializeField] UnityEngine.UI.Image itemImage;
     [SerializeField] TMP_Text itemName;
     [SerializeField] TMP_Text itemDesc;
-
-    InventoryHighlight inventoryHighlight;
+    private UIManager uiManager;
+    private InventoryHighlight inventoryHighlight;
 
     private Vector2Int originalItemPosition = new Vector2Int();
     private ItemGrid lastUsedGrid; //always store the last grid
@@ -53,9 +55,15 @@ public class InventoryManager : MonoBehaviour
         itemImage.enabled = false;
         itemName.text = string.Empty;
         itemDesc.text = string.Empty;
-        inventoryHighlight = GetComponent<InventoryHighlight>();
-        if (instance == null ) 
-            instance = this;
+        inventoryHighlight = FindAnyObjectByType<InventoryHighlight>(FindObjectsInactive.Include);
+        uiManager = FindAnyObjectByType<UIManager>();
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
     }
 
     private void Update()
@@ -111,16 +119,16 @@ public class InventoryManager : MonoBehaviour
         }
     }
 
-    private void InsertRandomItem()
-    {
-        if (selectedItemGrid == null)
-            return;
+    //private void InsertRandomItem()
+    //{
+    //    if (selectedItemGrid == null)
+    //        return;
 
-        CreateRandomItem();
-        InventoryItem itemToInsert = selectedItem;
-        selectedItem = null;
-        InsertItem(itemToInsert);
-    }
+    //    CreateRandomItem();
+    //    InventoryItem itemToInsert = selectedItem;
+    //    selectedItem = null;
+    //    InsertItem(itemToInsert);
+    //}
 
     public void InsertItem(InventoryItem itemToInsert)
     {
@@ -196,18 +204,18 @@ public class InventoryManager : MonoBehaviour
         
     }
 
-    private void CreateRandomItem()
-    {
-        InventoryItem inventoryItem = Instantiate(itemPrefab).GetComponent<InventoryItem>();
-        selectedItem = inventoryItem;
+    //private void CreateRandomItem()
+    //{
+    //    InventoryItem inventoryItem = Instantiate(itemPrefab).GetComponent<InventoryItem>();
+    //    selectedItem = inventoryItem;
 
-        rectTransform = inventoryItem.GetComponent<RectTransform>();//sets the current item to always show above the canvas and any items on it
-        rectTransform.SetParent(canvasTransform);
-        rectTransform.SetAsLastSibling();
+    //    rectTransform = inventoryItem.GetComponent<RectTransform>();//sets the current item to always show above the canvas and any items on it
+    //    rectTransform.SetParent(canvasTransform);
+    //    rectTransform.SetAsLastSibling();
 
-        int selectedItemID = Random.Range(0, items.Count);
-        inventoryItem.Set(items[selectedItemID]);
-    }    
+    //    int selectedItemID = Random.Range(0, items.Count);
+    //    inventoryItem.Set(items[selectedItemID]);
+    //}    
 
     public void AddItem(ItemData itemData) //add's picked up item to inventory
     {
@@ -373,6 +381,26 @@ public class InventoryManager : MonoBehaviour
         }
 
         return null;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        inventoryHighlight = FindAnyObjectByType<InventoryHighlight>(FindObjectsInactive.Include);
+        selectedItemGrid = FindAnyObjectByType<ItemGrid>(FindObjectsInactive.Include);
+        inventoryGrid = selectedItemGrid;
+        itemImage = GameObject.FindGameObjectWithTag("ItemImage").GetComponent<Image>();
+        itemName = GameObject.FindGameObjectWithTag("ItemNameUI").GetComponent<TMPro.TMP_Text>();
+        itemDesc = GameObject.FindGameObjectWithTag("ItemDescUI").GetComponent<TMPro.TMP_Text>();
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 }
 [System.Serializable]

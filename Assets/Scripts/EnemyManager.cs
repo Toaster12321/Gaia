@@ -14,8 +14,13 @@ public class EnemyManager : MonoBehaviour
     {
         GameManager.Instance.EnemyManager = this;
 
-        if (instance == null)
-            instance = this;
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
 
         enemyList = GameObject.FindGameObjectsWithTag("Enemy");
     }

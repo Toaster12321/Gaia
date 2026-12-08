@@ -39,10 +39,13 @@ public class CutsceneManager : MonoBehaviour
     {
         GameManager.Instance.CutsceneManager = this;
 
-        if (instance == null)
+        if (instance != null && instance != this)
         {
-            instance = this;
+            Destroy(gameObject);
+            return;
         }
+
+        instance = this;
     }
 
 
@@ -214,7 +217,7 @@ public class CutsceneManager : MonoBehaviour
     }
 }
 
-[System.Serializable] //class that stores killedEnemies list to be translated to JSON
+[System.Serializable] //class that stores destroyedCutscenes list to be translated to JSON
 public class CutsceneSaveData
 {
     public List<string> destroyedCutscenes = new List<string>();

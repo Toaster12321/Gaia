@@ -16,7 +16,7 @@ public class CutsceneActivator : MonoBehaviour
     [SerializeField] private bool itemNeeded = false;
     [SerializeField] private ItemData requiredItem;
     [SerializeField] private Pushback pushbackScript;
-    [SerializeField] private bool destoryAfterSeen = false;
+    [SerializeField] private bool destroyAfterSeen = false;
 
     [Header ("Camera Settings")]
     [SerializeField] private bool cameraSwitchOnStart = false;
@@ -39,7 +39,7 @@ public class CutsceneActivator : MonoBehaviour
             secondCamera.enabled = false;
         if (thirdCamera != null)
             thirdCamera.enabled = false;
-        if (CutsceneManager.instance.finishedCutsceneList.Contains(cutsceneID) && destoryAfterSeen)
+        if (CutsceneManager.instance.finishedCutsceneList.Contains(cutsceneID) && destroyAfterSeen)
         {
             Destroy(gameObject);
             return;
@@ -98,7 +98,7 @@ public class CutsceneActivator : MonoBehaviour
         if (targetActivator != this)
             return;
 
-        if (!CutsceneManager.instance.finishedCutsceneList.Contains(cutsceneID)) //marks enemy as killed for save file
+        if (!CutsceneManager.instance.finishedCutsceneList.Contains(cutsceneID) && destroyAfterSeen) //marks cutscene as seen for save if it needs to be destroyed
             CutsceneManager.instance.finishedCutsceneList.Add(cutsceneID);
 
         if (secondCamera != null && secondCamera.enabled)

@@ -36,6 +36,9 @@ public class SaveManager
         if (_saveData.EnemyData == null)
             _saveData.EnemyData = new EnemySaveData();
 
+        if (_saveData.CutsceneData == null)
+            _saveData.CutsceneData = new CutsceneSaveData();
+
         //save scenes
         GameManager.Instance.FirstPersonController.Save(ref _saveData.PlayerData); //call save function from each class
         GameManager.Instance.InventoryManager.Save(ref _saveData.InventoryData);
@@ -64,6 +67,7 @@ public class SaveManager
         GameManager.Instance.FirstPersonController.Load(_saveData.PlayerData); //call each classes' load function
         GameManager.Instance.InventoryManager.Load(_saveData.InventoryData);
         GameManager.Instance.EnemyManager.Load(_saveData.EnemyData);
+        GameManager.Instance.CutsceneManager.Load(_saveData.CutsceneData);
     }
 
     public void SaveGame()

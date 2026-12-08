@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -51,6 +52,11 @@ public class GameManager : MonoBehaviour
     public void LoadGame() //BUTTON EVENT
     {
         SaveManager.Load();
+    }
+
+    public void ReturnToTitle()
+    {
+        SceneManager.LoadSceneAsync(0);
     }
 
     private void OnDestroy()

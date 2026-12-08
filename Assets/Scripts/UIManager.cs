@@ -9,7 +9,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] GameObject interactTextBox;
     [SerializeField] GameObject interactionCrosshair;
     [SerializeField] GameObject pauseMenu;
-    [SerializeField] CutsceneManager cutsceneManager;
+    private CutsceneManager cutsceneManager;
 
 
     public bool inventoryOpen = false;
@@ -19,10 +19,16 @@ public class UIManager : MonoBehaviour
 
     private void Awake()
     {
-        if (instance == null)
-            instance = this;
+        if (instance != null && instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        instance = this;
         _menuOpenAction = FirstPersonController.playerInput.actions["OpenMenu"];
         _menuCloseAction = FirstPersonController.playerInput.actions["CloseMenu"];
+        cutsceneManager = CutsceneManager.instance;
     }
     private void Start()
     {
