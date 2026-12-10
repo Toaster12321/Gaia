@@ -51,7 +51,6 @@ public class InteractObject : MonoBehaviour
 
     [Header("Note Object")]
     [SerializeField] private string noteText;
-    [SerializeField] private TMP_Text noteTextbox;
 
 
     private ComputerScreen computerScreen;
@@ -63,11 +62,6 @@ public class InteractObject : MonoBehaviour
 
     private bool interactedOnce = false;
     private String returnText = "";
-    private CutsceneManager cutsceneManager;
-    private void Awake()
-    {
-        cutsceneManager = FindAnyObjectByType<CutsceneManager>();
-    }
 
     public void Start()
     {
@@ -220,7 +214,7 @@ public class InteractObject : MonoBehaviour
 
     public void StartDialogue()
     {
-        cutsceneManager.StartCutscene(null, dialogueLines, 0);
+        CutsceneManager.instance.StartCutscene(null, dialogueLines, 0);
     }
 
     public void ShowComputerScreen()
@@ -230,7 +224,6 @@ public class InteractObject : MonoBehaviour
 
     public void ShowNote()
     {
-        noteTextbox.text = noteText;
-        cutsceneManager.ShowNoteUI();
+        CutsceneManager.instance.ShowNoteUI(noteText);
     }
 }

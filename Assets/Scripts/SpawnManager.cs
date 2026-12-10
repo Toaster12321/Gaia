@@ -22,6 +22,7 @@ public class SpawnManager : MonoBehaviour
         }
 
         instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     private void Start()

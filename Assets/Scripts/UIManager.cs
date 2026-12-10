@@ -26,12 +26,16 @@ public class UIManager : MonoBehaviour
         }
 
         instance = this;
-        _menuOpenAction = FirstPersonController.playerInput.actions["OpenMenu"];
-        _menuCloseAction = FirstPersonController.playerInput.actions["CloseMenu"];
         cutsceneManager = FindAnyObjectByType<CutsceneManager>();
     }
     private void Start()
     {
+        _menuOpenAction = FirstPersonController.playerInput.actions["OpenMenu"];
+        _menuCloseAction = FirstPersonController.playerInput.actions["CloseMenu"];
+
+        _menuOpenAction.performed += OnMenuOpen;
+        _menuCloseAction.performed += OnMenuClose;
+
         HidePauseMenu();
     }
 
@@ -91,13 +95,6 @@ public class UIManager : MonoBehaviour
         Debug.Log("menu closed performed");
         if (PauseManager.instance.isPaused)
             UnpauseGame();
-    }
-
-
-    private void OnEnable()
-    {
-        _menuOpenAction.performed += OnMenuOpen;
-        _menuCloseAction.performed += OnMenuClose;
     }
 
     private void OnDisable()

@@ -29,12 +29,9 @@ public class CutsceneActivator : MonoBehaviour
 
     [Header("Player Show Settings")]
     [SerializeField] private bool showPlayerAfter = false;
-
-    private CutsceneManager cutsceneManager;
     private Camera mainCamera;
     private void Awake()
     {
-        cutsceneManager = FindAnyObjectByType<CutsceneManager>();
         mainCamera = GameObject.FindWithTag("MainCamera").GetComponent<Camera>();
     }
 
@@ -75,10 +72,10 @@ public class CutsceneActivator : MonoBehaviour
         if (cameraSwitchOnStart)
             SwitchCameras(true);
 
-        if (cutsceneManager != null)
+        if (CutsceneManager.instance != null)
         {
             hasPlayedOnce = true;
-            cutsceneManager.StartCutscene(this, dialogueLines, timeDelay);
+            CutsceneManager.instance.StartCutscene(this, dialogueLines, timeDelay);
         }
 
     }

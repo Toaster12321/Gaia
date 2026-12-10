@@ -17,6 +17,7 @@ public class PauseManager : MonoBehaviour
         }
 
         instance = this;
+        DontDestroyOnLoad(gameObject);
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 

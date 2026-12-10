@@ -59,7 +59,6 @@ public class FirstPersonController : MonoBehaviour
         }
 
         instance = this;
-
         GameManager.Instance.FirstPersonController = this;
         playerAnimator = GetComponentInChildren<Animator>();
         playerInput = GetComponent<PlayerInput>(); 
@@ -193,6 +192,8 @@ public class FirstPersonController : MonoBehaviour
 
     public void HidePlayer(bool hidden)
     {
+        if (CutsceneManager.instance.finishedCutsceneList.Contains("SC_01"))
+            return;
         foreach (SkinnedMeshRenderer r in renderers)
         {
             r.enabled = !hidden;

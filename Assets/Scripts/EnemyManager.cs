@@ -21,7 +21,7 @@ public class EnemyManager : MonoBehaviour
         }
 
         instance = this;
-
+        DontDestroyOnLoad(gameObject);
         enemyList = GameObject.FindGameObjectsWithTag("Enemy");
     }
 

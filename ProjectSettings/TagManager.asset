@@ -11,6 +11,8 @@ TagManager:
   - ItemNameUI
   - ItemDescUI
   - WeaponHolder
+  - DialogueUI
+  - MainCanvas
   layers:
   - Default
   - TransparentFX

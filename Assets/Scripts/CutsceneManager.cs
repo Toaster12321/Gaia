@@ -6,13 +6,17 @@ using TMPro;
 using UnityEditor.Timeline.Actions;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class CutsceneManager : MonoBehaviour
 {
     [Header("UI Elements")]
-    [SerializeField] private GameObject dialogueUI;
-    [SerializeField] private TMP_Text characterNamePlate;
-    [SerializeField] private TMP_Text dialogueText;
+    [SerializeField] private GameObject dialoguePrefab;
+    private GameObject dialogueUI;
+    private GameObject noteUI;
+    private TMP_Text characterNamePlate;
+    private TMP_Text dialogueText;
+    private TMP_Text noteTextLabel;
     public static event Action<CutsceneActivator> cutsceneFinished;
     public static event Action<CutsceneActivator, bool> cameraSwitchRequested;
     public static CutsceneManager instance;
@@ -22,7 +26,7 @@ public class CutsceneManager : MonoBehaviour
 
 
     [Header("Note UI Elements")]
-    [SerializeField] private GameObject noteUI;
+    [SerializeField] private GameObject noteUIPrefab;
 
 
     private List<DialogueLines> currentLines;
@@ -34,11 +38,8 @@ public class CutsceneManager : MonoBehaviour
     private bool showingNote = false;
     private string fullLineText;
     private CutsceneActivator currentActivator;
-
     private void Awake()
     {
-        GameManager.Instance.CutsceneManager = this;
-
         if (instance != null && instance != this)
         {
             Destroy(gameObject);
@@ -46,17 +47,14 @@ public class CutsceneManager : MonoBehaviour
         }
 
         instance = this;
+        DontDestroyOnLoad(gameObject);
+        GameManager.Instance.CutsceneManager = this;
     }
 
 
     private void Start()
     {
-        continueAction = FirstPersonController.playerInput.actions["Continue"];
-        clickAction = FirstPersonController.playerInput.actions["Click"];
-        dialogueUI.SetActive(false); //hide UI
-        noteUI.SetActive(false);
-        showingNote = false;
-        PauseManager.instance.UnpauseDuringText();
+        RefreshDialogueUI();  
     }
 
     private void Update()
@@ -110,6 +108,7 @@ public class CutsceneManager : MonoBehaviour
         PauseManager.instance.PauseDuringText();
         cutsceneActive = true;
         dialogueUI.SetActive(true);
+        print(dialogueUI.activeSelf);
         ShowCurrentLine();
     }
 
@@ -185,8 +184,10 @@ public class CutsceneManager : MonoBehaviour
         StopAllCoroutines();
     }
 
-    public void ShowNoteUI()
+    public void ShowNoteUI(string text)
     {
+        Debug.Log($"ShowNoteUI: manager {GetEntityId()}, label is valid: {noteTextLabel != null}");
+        noteTextLabel.text = text;
         noteUI.SetActive(true);
         showingNote = true;
         PauseManager.instance.PauseDuringText();
@@ -216,6 +217,46 @@ public class CutsceneManager : MonoBehaviour
             if (!finishedCutsceneList.Contains(cutsceneID))
                 finishedCutsceneList.Add(cutsceneID);
         }
+    }
+
+    private void RefreshDialogueUI()
+    {
+
+        continueAction = FirstPersonController.playerInput.actions["Continue"];
+        clickAction = FirstPersonController.playerInput.actions["Click"];
+
+        GameObject canvas = GameObject.FindGameObjectWithTag("MainCanvas");
+        dialogueUI = Instantiate(dialoguePrefab, canvas.transform);
+        noteUI = Instantiate(noteUIPrefab, canvas.transform);
+
+        var texts = dialogueUI.GetComponentsInChildren<TMP_Text>(true);
+        characterNamePlate = texts[1];
+        dialogueText = texts[0];
+        noteTextLabel = noteUI.GetComponentInChildren<TMP_Text>(true);
+        if (noteTextLabel == null)
+        {
+            Debug.LogError($"PrepareNoteUI: no TMP_Text under {noteUI.name}.");
+        }
+
+        dialogueUI.SetActive(false); //hide UI
+        noteUI.SetActive(false);
+        showingNote = false;
+        PauseManager.instance.UnpauseDuringText();
+
+    }
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        RefreshDialogueUI();
+    }
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 }
 

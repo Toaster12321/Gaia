@@ -1559,7 +1559,6 @@ GameObject:
   - component: {fileID: 39141114731871125}
   - component: {fileID: 6037370592050922628}
   - component: {fileID: 3797442315234133178}
-  - component: {fileID: 7288911569039406000}
   m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
@@ -1618,9 +1617,6 @@ MonoBehaviour:
   lookSpeedY: 0.2
   UpperLockLimit: 60
   LowerLockLimit: 70
-  moveInput: {fileID: -1680190386980627800, guid: 289c1b55c9541489481df5cc06664110, type: 3}
-  lookInput: {fileID: -5630151704836100654, guid: 289c1b55c9541489481df5cc06664110, type: 3}
-  weaponSwitchInput: {fileID: 868975165099802632, guid: 289c1b55c9541489481df5cc06664110, type: 3}
   renderers:
   - {fileID: 272012583502535165}
   - {fileID: 7378559607922904080}
@@ -1663,7 +1659,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   maxHealth: 10
-  bloodAnimator: {fileID: 0}
   hurt1: {fileID: 0}
   hurt2: {fileID: 0}
 --- !u!114 &3797442315234133178
@@ -1696,18 +1691,6 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!114 &7288911569039406000
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4833267434828037519}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2bc8e3aa5938ae6468218dc692c0e21a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DDOL
 --- !u!1 &5213681662516177254
 GameObject:
   m_ObjectHideFlags: 0
@@ -2812,7 +2795,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ae7df5d978f9204cbc1893c94666d93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwitcher
-  weaponSwitchInput: {fileID: 868975165099802632, guid: 289c1b55c9541489481df5cc06664110, type: 3}
+  weaponSwitchInput: {fileID: 0}
   revolver: {fileID: 5059825051832820659}
   meleeWeapon: {fileID: 2382658385446150477}
   dryFire: {fileID: 0}
