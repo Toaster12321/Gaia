@@ -10,12 +10,9 @@ using UnityEngine.UI;
 public class ComputerScreen : MonoBehaviour
 {
     [SerializeField] private TMP_Text loadingTextBox;
-    [SerializeField] private Camera playerCamera;
     [SerializeField] private Camera computerCamera;
     [SerializeField] private GameObject computerCanvas;
-    [SerializeField] private PauseManager pauseManager;
     [SerializeField] private Canvas mainCanvas;
-    [SerializeField] private GameObject weaponHolder;
     [SerializeField] private GameObject loadingScreen;
     [SerializeField] private GameObject passwordScreen;
     [SerializeField] private GameObject interfaceScreen;
@@ -33,23 +30,27 @@ public class ComputerScreen : MonoBehaviour
     [SerializeField] private RenderTexture cameraFeed;
     private TMP_InputField passwordTextbox;
     private InputAction closeAction;
-
+    private Camera playerCamera;
+    private GameObject weaponHolder;
     private string loadingDots = "...";
     private float textSpeed = 1.2f;
     private MeshRenderer compRenderer;
     private bool passwordEntered;
-
+    private PauseManager pauseManager;
     private const int LOADING_LOOP_TIMES = 3;
 
     private void Awake()
     {
         passwordTextbox = GetComponentInChildren<TMP_InputField>(true);
         compRenderer = GetComponent<MeshRenderer>();
-        closeAction = FirstPersonController.playerInput.actions["CloseMenu"];
+        playerCamera = GameObject.FindWithTag("MainCamera").GetComponent<Camera>();
+        weaponHolder = GameObject.FindWithTag("WeaponHolder");
+        pauseManager = FindAnyObjectByType<PauseManager>();
     }
 
     private void Start()
     {
+        closeAction = FirstPersonController.playerInput.actions["CloseMenu"];
         computerCanvas.SetActive(false);
         passwordScreen.SetActive(false);
         interfaceScreen.SetActive(false);

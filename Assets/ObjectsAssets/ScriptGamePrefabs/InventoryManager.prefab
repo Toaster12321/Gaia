@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1335914427397551737
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4989354645672658094}
+  - component: {fileID: 6049252558754270559}
+  m_Layer: 0
+  m_Name: InventoryManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4989354645672658094
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1335914427397551737}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -186.17108, y: 1.25723, z: -51.64361}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6049252558754270559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1335914427397551737}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a40cc55a60d06c40a86f031dfd1bec9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
+  selectedItemGrid: {fileID: 0}
+  items:
+  - {fileID: 11400000, guid: a7f7e3af4b5d529468736e5f8d21bd43, type: 2}
+  - {fileID: 11400000, guid: 15f068800e9d58149a98c9856e8a3ffe, type: 2}
+  - {fileID: 11400000, guid: 65145c17b3798234b9ae9e769486d47c, type: 2}
+  - {fileID: 11400000, guid: ed15a49ac43fef94485d1fd1bb13a584, type: 2}
+  - {fileID: 11400000, guid: cd6398fa5029e7d4a908cabf25125def, type: 2}
+  - {fileID: 11400000, guid: 7440436727455474d907ae30b4ff2c1a, type: 2}
+  itemPrefab: {fileID: 7501536637557796131, guid: 65e3d4ae48be42c48a297c37a70fed95, type: 3}
+  inventoryGrid: {fileID: 0}
+  itemImage: {fileID: 0}
+  itemName: {fileID: 0}
+  itemDesc: {fileID: 0}

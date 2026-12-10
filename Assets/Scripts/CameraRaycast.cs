@@ -14,6 +14,10 @@ public class CameraRaycast : MonoBehaviour
     private void Awake()
     {
         weaponSwitcher = GetComponentInChildren<WeaponSwitcher>();
+    }
+
+    private void Start()
+    {
         interactAction = FirstPersonController.playerInput.actions["Interact"];
         AssignInput();
     }

@@ -10,6 +10,7 @@ TagManager:
   - ItemImage
   - ItemNameUI
   - ItemDescUI
+  - WeaponHolder
   layers:
   - Default
   - TransparentFX

@@ -164,7 +164,6 @@ public class WeaponSwitcher : MonoBehaviour
     private bool PlayerOwnsWeaponData(ItemData weaponData)//return whether or not a weapon item is owned
     {
         var playerWeapons = InventoryManager.instance.selectedItemGrid.GetItemTypeInInventory(ItemData.ItemType.Weapon); //get list of weapons currently in inventory
-        print(playerWeapons.Contains(weaponData));
         return playerWeapons.Contains(weaponData); 
     }
 

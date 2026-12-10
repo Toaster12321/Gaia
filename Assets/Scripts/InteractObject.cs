@@ -47,7 +47,6 @@ public class InteractObject : MonoBehaviour
     [SerializeField] private ItemData waterItem;
 
     [Header("Dialogue/Note Object")]
-    [SerializeField] private CutsceneManager cutsceneManager;
     [SerializeField] private List<DialogueLines> dialogueLines;
 
     [Header("Note Object")]
@@ -64,6 +63,11 @@ public class InteractObject : MonoBehaviour
 
     private bool interactedOnce = false;
     private String returnText = "";
+    private CutsceneManager cutsceneManager;
+    private void Awake()
+    {
+        cutsceneManager = FindAnyObjectByType<CutsceneManager>();
+    }
 
     public void Start()
     {

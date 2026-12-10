@@ -9,12 +9,10 @@ public class Flashlight : MonoBehaviour
     public Light lightSource;
     private InputAction toggleAction;
 
-    private void Awake()
-    {
-        toggleAction = FirstPersonController.playerInput.actions["Flashlight"];
-    }
     private void Start()
     {
+        toggleAction = FirstPersonController.playerInput.actions["Flashlight"];
+        toggleAction.performed += ToggleFlashlight;
         if (InventoryManager.instance.CheckIfItemInInventory(flashlightData) && lightSource.enabled)
         {
             lightSource.enabled = true;
@@ -39,14 +37,9 @@ public class Flashlight : MonoBehaviour
             return;
         }
     }
-
-    private void OnEnable()
-    {
-        toggleAction.performed += ToggleFlashlight;
-    }
-
     private void OnDisable()
     {
-        toggleAction.performed -= ToggleFlashlight;
+        if (toggleAction != null)
+            toggleAction.performed -= ToggleFlashlight;
     }
 }

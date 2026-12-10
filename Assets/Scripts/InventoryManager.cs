@@ -388,9 +388,6 @@ public class InventoryManager : MonoBehaviour
         inventoryHighlight = FindAnyObjectByType<InventoryHighlight>(FindObjectsInactive.Include);
         selectedItemGrid = FindAnyObjectByType<ItemGrid>(FindObjectsInactive.Include);
         inventoryGrid = selectedItemGrid;
-        itemImage = GameObject.FindGameObjectWithTag("ItemImage").GetComponent<Image>();
-        itemName = GameObject.FindGameObjectWithTag("ItemNameUI").GetComponent<TMPro.TMP_Text>();
-        itemDesc = GameObject.FindGameObjectWithTag("ItemDescUI").GetComponent<TMPro.TMP_Text>();
     }
 
     private void OnEnable()

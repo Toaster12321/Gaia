@@ -34,13 +34,7 @@ public class EnemyStateMachine : StateManager<EnemyStateMachine.EEnemyState>
 
     [Header("Components")]
     [SerializeField] private Material _enemyRenderer;
-    [SerializeField] private NavMeshAgent _agent; //navmesh agent reference
-    [SerializeField] private Animator _animator; //animation reference
-    [SerializeField] private Transform _player; //player position reference
     [SerializeField] private LayerMask _whatIsGround, _whatIsPlayer; //layers for ground and player
-    [SerializeField] private ParticleSystem _particleEmitter;
-    [SerializeField] private Transform _selfTransform;
-    [SerializeField] private EnemyStateMachine _enemyStateMachine;
 
     [Header("Patrol State")]
     [SerializeField] private float _walkPointRange;
@@ -55,18 +49,38 @@ public class EnemyStateMachine : StateManager<EnemyStateMachine.EEnemyState>
     private Vector3 _patrolStartingPosition;
     private bool _patrolStartingPositionSet;
     private Color _originalColor;
-    
+    private Transform _player; //player position reference
+    private Transform _selfTransform;
+    private EnemyStateMachine _enemyStateMachine;//context reference
+    private Animator _animator;
+    private NavMeshAgent _agent; //navmesh agent reference
+    private ParticleSystem _particleEmitter;
 
+     private void Awake()
+    {
+        if (_enemyType == EnemyType.Scab)
+            _particleEmitter = GetComponent<ParticleSystem>();
+        _agent = GetComponent<NavMeshAgent>();
+        _animator = GetComponent<Animator>();
+        _selfTransform = transform;
+        _enemyStateMachine = this;
+        _player = FirstPersonController.instance.transform;
+        _originalColor = _enemyRenderer.color;
+        currentHP = maxHP; //make sure enemy starts with max HP
+
+        _context = new EnemyStateContext(_enemyType, _enemyRenderer, _originalColor, _agent, _player, _whatIsGround, _attackHitbox, _whatIsPlayer, _animator, _particleEmitter, _sightRange,
+            _attackRange, _walkPointRange, _selfTransform, _isRotatingEnabled, _enemyStateMachine, _patrolStartingPosition, _patrolStartingPositionSet, _maxPatrolRadius, _homeRadius);
+        InitializeStates();
+    }
 
     private void Start()
     {
-        _originalColor = _enemyRenderer.color;
-        currentHP = maxHP; //make sure enemy starts with max HP
         if (EnemyManager.instance.killedEnemyList.Contains(enemyID))
         {
             GameObject.Destroy(gameObject);
         }
 
+        print(_selfTransform);
     }
 
     public void TakeDamage(float amount)
@@ -92,12 +106,7 @@ public class EnemyStateMachine : StateManager<EnemyStateMachine.EEnemyState>
         }
     }
 
-    private void Awake()
-    {
-        _context = new EnemyStateContext(_enemyType, _enemyRenderer, _originalColor, _agent, _player, _whatIsGround, _attackHitbox, _whatIsPlayer, _animator, _particleEmitter, _sightRange,
-            _attackRange, _walkPointRange, _selfTransform, _isRotatingEnabled, _enemyStateMachine, _patrolStartingPosition, _patrolStartingPositionSet, _maxPatrolRadius, _homeRadius);
-        InitializeStates();
-    }
+   
 
 
     private void InitializeStates()

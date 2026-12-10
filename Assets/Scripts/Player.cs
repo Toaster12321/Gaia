@@ -5,10 +5,14 @@ public class Player : MonoBehaviour
 {
     public float maxHealth = 10f;
     private float currentHealth;
-    [SerializeField] private Animator bloodAnimator;
     [SerializeField] private AudioSource hurt1, hurt2;
-
+    private Animator bloodAnimator;
     private bool isDead;
+
+    private void Awake()
+    {
+        bloodAnimator = GetComponent<Animator>();
+    }
     void Start()
     {
         currentHealth = maxHealth;

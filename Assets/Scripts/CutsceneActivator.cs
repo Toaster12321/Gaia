@@ -8,7 +8,6 @@ public class CutsceneActivator : MonoBehaviour
 {
     [SerializeField] private string cutsceneID;
     [SerializeField] private List<DialogueLines> dialogueLines;
-    [SerializeField] private CutsceneManager cutsceneManager;
     [SerializeField] private bool playOnlyOnce = true;
     [SerializeField] private float timeDelay = 0f;
 
@@ -20,7 +19,6 @@ public class CutsceneActivator : MonoBehaviour
 
     [Header ("Camera Settings")]
     [SerializeField] private bool cameraSwitchOnStart = false;
-    [SerializeField] private Camera originalCamera;
     [SerializeField] private Camera secondCamera;
     [SerializeField] private bool secondCameraSwitch = false;
     [SerializeField] private Camera thirdCamera;
@@ -32,6 +30,13 @@ public class CutsceneActivator : MonoBehaviour
     [Header("Player Show Settings")]
     [SerializeField] private bool showPlayerAfter = false;
 
+    private CutsceneManager cutsceneManager;
+    private Camera mainCamera;
+    private void Awake()
+    {
+        cutsceneManager = FindAnyObjectByType<CutsceneManager>();
+        mainCamera = GameObject.FindWithTag("MainCamera").GetComponent<Camera>();
+    }
 
     private void Start()
     {
@@ -80,7 +85,7 @@ public class CutsceneActivator : MonoBehaviour
 
     private void SwitchCameras(bool useNewCamera)
     {
-        originalCamera.enabled = !useNewCamera;
+        mainCamera.enabled = !useNewCamera;
         secondCamera.enabled = useNewCamera;
     }
 
@@ -103,12 +108,12 @@ public class CutsceneActivator : MonoBehaviour
 
         if (secondCamera != null && secondCamera.enabled)
         {
-            originalCamera.enabled = true;
+            mainCamera.enabled = true;
             secondCamera.enabled = false;
         }
         if (thirdCamera != null && thirdCamera.enabled)
         {
-            originalCamera.enabled = true;
+            mainCamera.enabled = true;
             thirdCamera.enabled = false;
         }
             
