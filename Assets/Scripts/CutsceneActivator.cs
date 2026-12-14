@@ -9,13 +9,15 @@ public class CutsceneActivator : MonoBehaviour
     [SerializeField] private string cutsceneID;
     [SerializeField] private List<DialogueLines> dialogueLines;
     [SerializeField] private bool playOnlyOnce = true;
+    [SerializeField] private bool destroyAfterSeen = false;
     [SerializeField] private float timeDelay = 0f;
 
     [Header("Requirement Settings")]
     [SerializeField] private bool itemNeeded = false;
     [SerializeField] private ItemData requiredItem;
+    [SerializeField] private bool cutsceneRequired = false;
+    [SerializeField] private string requiredCutsceneID;
     [SerializeField] private Pushback pushbackScript;
-    [SerializeField] private bool destroyAfterSeen = false;
 
     [Header ("Camera Settings")]
     [SerializeField] private bool cameraSwitchOnStart = false;
@@ -59,6 +61,14 @@ public class CutsceneActivator : MonoBehaviour
         if (itemNeeded) //destroy blocking cutscene if item is already in inventory
         {
             if (InventoryManager.instance.CheckIfItemInInventory(requiredItem))
+            {
+                Destroy(gameObject);
+                return;
+            }
+        }
+        if(cutsceneRequired)
+        {
+            if (CutsceneManager.instance.finishedCutsceneList.Contains(requiredCutsceneID))
             {
                 Destroy(gameObject);
                 return;
@@ -118,7 +128,17 @@ public class CutsceneActivator : MonoBehaviour
         {
             if (InventoryManager.instance.CheckIfItemInInventory(requiredItem))
             {
-                playOnlyOnce = true;
+                Destroy(gameObject);
+                return;
+            }
+
+            FirstPersonController.instance.Teleport(pushbackScript.playerPosition);
+        }
+        if (cutsceneRequired)
+        {
+            if (CutsceneManager.instance.finishedCutsceneList.Contains(requiredCutsceneID))
+            {
+                Destroy(gameObject);
                 return;
             }
 
