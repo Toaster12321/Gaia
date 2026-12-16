@@ -11,7 +11,7 @@ public class Player : MonoBehaviour
 
     private void Awake()
     {
-        bloodAnimator = GetComponent<Animator>();
+        bloodAnimator = GameObject.FindGameObjectWithTag("MainCanvas").GetComponentInChildren<Animator>();
     }
     void Start()
     {

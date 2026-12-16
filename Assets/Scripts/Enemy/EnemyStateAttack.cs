@@ -58,6 +58,9 @@ public class EnemyStateAttack : EnemyState
         if (Context.EnemyType == EnemyStateMachine.EnemyType.Scab || Context.EnemyType == EnemyStateMachine.EnemyType.MushroomSpider)
             Context.Agent.isStopped = false; //allow agent movement again
 
+        if (Context.EnemyType == EnemyStateMachine.EnemyType.CarnPlant)
+            Context.IsRotatingEnabled = false;
+
         if (_jumpRoutine != null)
         {
             Context.EnemyStateMachine.StopCoroutine(_jumpRoutine);

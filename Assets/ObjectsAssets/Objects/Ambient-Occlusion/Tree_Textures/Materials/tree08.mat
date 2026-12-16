@@ -15,6 +15,7 @@ Material:
   - _ALPHATEST_ON
   - _EMISSION
   - _NORMALMAP
+  - _SPECULAR_SETUP
   m_InvalidKeywords:
   - BACKFACE_NORMAL_MODE_MIRROR
   - EFFECT_BUMP

@@ -10,7 +10,7 @@ public class EnemyStateIdle : EnemyState
     }
 
     public override void EnterState()
-    {
+    { 
         if (Context.EnemyType == EnemyStateMachine.EnemyType.Scab)
         {
             _idleTimer = 0f;
@@ -26,6 +26,12 @@ public class EnemyStateIdle : EnemyState
             Context.Animator.SetBool("chasing", false); 
             Context.Agent.isStopped = true; //stop moving
         }
+
+        if (Context.EnemyType == EnemyStateMachine.EnemyType.CarnPlant && Context.EnemyStateMachine.startInSleep)
+            Context.Animator.SetBool("sleeping", true);
+        else if (Context.EnemyType == EnemyStateMachine.EnemyType.CarnPlant && !Context.EnemyStateMachine.startInSleep)
+            Context.Animator.SetBool("sleeping", false);
+
     }
 
     public override void ExitState()
@@ -55,7 +61,7 @@ public class EnemyStateIdle : EnemyState
         }
         else if (Context.EnemyType == EnemyStateMachine.EnemyType.CarnPlant)
         {
-            if (Context.PlayerInAttackRange) //if player enters attack radius -> attack
+            if (Context.PlayerInAttackRange && !Context.EnemyStateMachine.startInSleep) //if player enters attack radius -> attack
                 return EnemyStateMachine.EEnemyState.Attack;
         }
 

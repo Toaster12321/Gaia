@@ -45,6 +45,9 @@ public class EnemyStateMachine : StateManager<EnemyStateMachine.EEnemyState>
     [SerializeField] private float _sightRange;
     [SerializeField] private float _attackRange;
     [SerializeField] private Collider _attackHitbox;
+
+    [Header("Carn Plant Settings")]
+    public bool startInSleep = false;
     private bool _isRotatingEnabled = true;
     private Vector3 _patrolStartingPosition;
     private bool _patrolStartingPositionSet;
@@ -79,8 +82,6 @@ public class EnemyStateMachine : StateManager<EnemyStateMachine.EEnemyState>
         {
             GameObject.Destroy(gameObject);
         }
-
-        print(_selfTransform);
     }
 
     public void TakeDamage(float amount)
@@ -117,6 +118,7 @@ public class EnemyStateMachine : StateManager<EnemyStateMachine.EEnemyState>
         States.Add(EEnemyState.Attack, new EnemyStateAttack(_context, EEnemyState.Attack));
         States.Add(EEnemyState.Die, new EnemyStateDie(_context, EEnemyState.Die));
         CurrentState = States[EEnemyState.Idle];
+        TransitionToState(EEnemyState.Idle);
     }
 
     IEnumerator FlashRed() //coroutine to set red flash as indicator for damage for 0.1s

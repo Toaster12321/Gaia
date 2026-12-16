@@ -115,8 +115,9 @@ public class CutsceneManager : MonoBehaviour
     private void ShowCurrentLine()
     {
         DialogueLines currentDialogue = currentLines[currentLineIndex];
+        DialogueLines.CharacterName charName = currentDialogue.characterName;
         float textSpeed = currentDialogue.textSpeed;
-        characterNamePlate.text = currentDialogue.characterName.ToString();
+        characterNamePlate.text = charName.NameString();
         fullLineText = currentDialogue.lineText;
         bool cameraSwitch = currentDialogue.cameraSwitchOnLine;
 

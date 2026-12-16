@@ -15,6 +15,7 @@ Material:
   - _ALPHATEST_ON
   - _EMISSION
   - _NORMALMAP
+  - _SPECULAR_SETUP
   m_InvalidKeywords:
   - EFFECT_BUMP
   - _WINDQUALITY_NONE

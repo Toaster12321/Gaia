@@ -8,6 +8,7 @@ public class CutsceneActivator : MonoBehaviour
 {
     [SerializeField] private string cutsceneID;
     [SerializeField] private List<DialogueLines> dialogueLines;
+    [SerializeField] private Transform playerCutscenePosition = null;
     [SerializeField] private bool playOnlyOnce = true;
     [SerializeField] private bool destroyAfterSeen = false;
     [SerializeField] private float timeDelay = 0f;
@@ -28,10 +29,16 @@ public class CutsceneActivator : MonoBehaviour
     [Header("Object Hide Settings")]
     [SerializeField] private bool hideObjectAfter = false;
     [SerializeField] private GameObject objectToHide;
+    [Header("Object Activate Settings")]
+    [SerializeField] private bool activateObjectAfter = false;
+    [SerializeField] private EnemyStateMachine enemyToActivate;
 
     [Header("Player Show Settings")]
+    [SerializeField] private bool hidePlayerOnStart = false;
     [SerializeField] private bool showPlayerAfter = false;
+    [SerializeField] private bool flashlightOn = false;
     private Camera mainCamera;
+    private int switchesRequest;
     private void Awake()
     {
         mainCamera = GameObject.FindWithTag("MainCamera").GetComponent<Camera>();
@@ -39,6 +46,7 @@ public class CutsceneActivator : MonoBehaviour
 
     private void Start()
     {
+        switchesRequest = 0;
         if (secondCamera != null)
             secondCamera.enabled = false;
         if (thirdCamera != null)
@@ -82,6 +90,18 @@ public class CutsceneActivator : MonoBehaviour
         if (cameraSwitchOnStart)
             SwitchCameras(true);
 
+        if (flashlightOn)
+        {
+            var playerFlashlight = FirstPersonController.instance.GetComponentInChildren<Flashlight>();
+            playerFlashlight.GetComponentInChildren<Light>().enabled = true;
+        }
+            
+        if (playerCutscenePosition != null)
+        {
+            FirstPersonController.instance.Teleport(playerCutscenePosition.position);
+            FirstPersonController.instance.transform.rotation = playerCutscenePosition.rotation;
+        }
+
         if (CutsceneManager.instance != null)
         {
             hasPlayedOnce = true;
@@ -100,9 +120,12 @@ public class CutsceneActivator : MonoBehaviour
     {
         if (targetActivator != this)
             return;
+        if (switchesRequest % 2 == 1) //switches back to cam 2 if requested a second time in a cutscene, otherwise switches from cam 2 to 3
+            useNewCamera = false;
 
         secondCamera.enabled = !useNewCamera;
         thirdCamera.enabled = useNewCamera;
+        switchesRequest++;
     }
 
     private void OnCutsceneFinished(CutsceneActivator targetActivator)
@@ -154,6 +177,25 @@ public class CutsceneActivator : MonoBehaviour
         objectToHide.SetActive(false);
     }
 
+    private void ActivateObject(CutsceneActivator targetActivator)
+    {
+        if (targetActivator != this)
+            return;
+
+        if (enemyToActivate != null)
+        {
+            enemyToActivate.startInSleep = false;
+            enemyToActivate.TransitionToState(EnemyStateMachine.EEnemyState.Idle);
+        }
+            
+    }
+    private void HidePlayer(CutsceneActivator targetActivator)
+    {
+        if (targetActivator != this)
+            return;
+
+        FirstPersonController.instance.HidePlayer(true);
+    }
     private void ShowPlayerAfter(CutsceneActivator targetActivator)
     {
         if (targetActivator != this)
@@ -169,11 +211,19 @@ public class CutsceneActivator : MonoBehaviour
         {
             CutsceneManager.cutsceneFinished += HideObject;
         }
-        if(showPlayerAfter)
+        if (hidePlayerOnStart)
+        {
+            CutsceneManager.cutsceneFinished += HidePlayer;
+        }
+        if (showPlayerAfter)
         {
             CutsceneManager.cutsceneFinished += ShowPlayerAfter;
         }
-        if(secondCameraSwitch)
+        if (activateObjectAfter)
+        {
+            CutsceneManager.cutsceneFinished += ActivateObject;
+        }
+        if (secondCameraSwitch)
         {
             CutsceneManager.cameraSwitchRequested += SwitchCameraOnLine;
         }
