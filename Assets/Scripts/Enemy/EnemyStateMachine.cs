@@ -48,6 +48,7 @@ public class EnemyStateMachine : StateManager<EnemyStateMachine.EEnemyState>
 
     [Header("Carn Plant Settings")]
     public bool startInSleep = false;
+    public string cutsceneID = null;
     private bool _isRotatingEnabled = true;
     private Vector3 _patrolStartingPosition;
     private bool _patrolStartingPositionSet;

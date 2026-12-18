@@ -14,6 +14,7 @@ public class CutsceneActivator : MonoBehaviour
     [SerializeField] private float timeDelay = 0f;
 
     [Header("Requirement Settings")]
+    [SerializeField] private bool destroySceneOnEnter = true;
     [SerializeField] private bool itemNeeded = false;
     [SerializeField] private ItemData requiredItem;
     [SerializeField] private bool cutsceneRequired = false;
@@ -68,15 +69,17 @@ public class CutsceneActivator : MonoBehaviour
 
         if (itemNeeded) //destroy blocking cutscene if item is already in inventory
         {
-            if (InventoryManager.instance.CheckIfItemInInventory(requiredItem))
+            if (InventoryManager.instance.CheckIfItemInInventory(requiredItem) && destroySceneOnEnter)
             {
                 Destroy(gameObject);
                 return;
             }
+            else if (!InventoryManager.instance.CheckIfItemInInventory(requiredItem))
+                return;
         }
         if(cutsceneRequired)
         {
-            if (CutsceneManager.instance.finishedCutsceneList.Contains(requiredCutsceneID))
+            if (CutsceneManager.instance.finishedCutsceneList.Contains(requiredCutsceneID) && destroySceneOnEnter)
             {
                 Destroy(gameObject);
                 return;
@@ -155,7 +158,8 @@ public class CutsceneActivator : MonoBehaviour
                 return;
             }
 
-            FirstPersonController.instance.Teleport(pushbackScript.playerPosition);
+            if (pushbackScript != null)
+                FirstPersonController.instance.Teleport(pushbackScript.playerPosition);
         }
         if (cutsceneRequired)
         {
@@ -165,7 +169,8 @@ public class CutsceneActivator : MonoBehaviour
                 return;
             }
 
-            FirstPersonController.instance.Teleport(pushbackScript.playerPosition);
+            if (pushbackScript != null)
+                FirstPersonController.instance.Teleport(pushbackScript.playerPosition);
         }
     }
 

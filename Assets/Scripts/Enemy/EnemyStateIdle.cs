@@ -27,10 +27,14 @@ public class EnemyStateIdle : EnemyState
             Context.Agent.isStopped = true; //stop moving
         }
 
-        if (Context.EnemyType == EnemyStateMachine.EnemyType.CarnPlant && Context.EnemyStateMachine.startInSleep)
-            Context.Animator.SetBool("sleeping", true);
-        else if (Context.EnemyType == EnemyStateMachine.EnemyType.CarnPlant && !Context.EnemyStateMachine.startInSleep)
-            Context.Animator.SetBool("sleeping", false);
+        if (!CutsceneManager.instance.finishedCutsceneList.Contains(Context.EnemyStateMachine.cutsceneID))
+        {
+            if (Context.EnemyType == EnemyStateMachine.EnemyType.CarnPlant && Context.EnemyStateMachine.startInSleep)
+                Context.Animator.SetBool("sleeping", true);
+        }
+        else
+            Context.EnemyStateMachine.startInSleep = false;
+
 
     }
 

@@ -41,7 +41,6 @@ public class EnemyStateAttack : EnemyState
         
         if (Context.EnemyType == EnemyStateMachine.EnemyType.CarnPlant)
         {
-            Context.IsRotatingEnabled = true;
             Context.Animator.SetBool("attacking", true);
         }
 
@@ -73,7 +72,7 @@ public class EnemyStateAttack : EnemyState
 
     public override void UpdateState()
     {
-        if (Context.EnemyType == EnemyStateMachine.EnemyType.CarnPlant && Context.IsRotatingEnabled)
+        if (Context.EnemyType == EnemyStateMachine.EnemyType.CarnPlant)
         {
             RotateTowardsPlayer();
         }
@@ -145,6 +144,9 @@ public class EnemyStateAttack : EnemyState
 
     private void RotateTowardsPlayer()
     {
+        if (!Context.IsRotatingEnabled)
+            return;
+
         var targetPos = Context.Player.position - Context.SelfTransform.position; //vector from enemy to player
         targetPos.y = 0; //ignore vertical rotation, only moving along y axis
         targetRotation = Quaternion.LookRotation(targetPos); //turns Vector3 -> Quaternion with rotation
