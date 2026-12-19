@@ -33,6 +33,7 @@ public class CutsceneActivator : MonoBehaviour
     [Header("Object Activate Settings")]
     [SerializeField] private bool activateObjectAfter = false;
     [SerializeField] private EnemyStateMachine enemyToActivate;
+    [SerializeField] private GameObject gameObjectToActivate;
 
     [Header("Player Show Settings")]
     [SerializeField] private bool hidePlayerOnStart = false;
@@ -57,6 +58,9 @@ public class CutsceneActivator : MonoBehaviour
             Destroy(gameObject);
             return;
         }
+
+        if (gameObjectToActivate != null)
+            gameObjectToActivate.SetActive(false);
     }
 
     private bool hasPlayedOnce = false;
@@ -74,7 +78,7 @@ public class CutsceneActivator : MonoBehaviour
                 Destroy(gameObject);
                 return;
             }
-            else if (!InventoryManager.instance.CheckIfItemInInventory(requiredItem))
+            else if (!InventoryManager.instance.CheckIfItemInInventory(requiredItem) && !destroySceneOnEnter)
                 return;
         }
         if(cutsceneRequired)
@@ -192,6 +196,9 @@ public class CutsceneActivator : MonoBehaviour
             enemyToActivate.startInSleep = false;
             enemyToActivate.TransitionToState(EnemyStateMachine.EEnemyState.Idle);
         }
+
+        if(gameObjectToActivate != null)
+            gameObjectToActivate.SetActive(true);
             
     }
     private void HidePlayer(CutsceneActivator targetActivator)

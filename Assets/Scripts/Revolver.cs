@@ -10,7 +10,6 @@ public class Revolver : MonoBehaviour
 {
     [SerializeField] private AudioSource gunshot;
     [SerializeField] private AudioSource cocking;
-    [SerializeField] private AudioSource dryFire;
     [SerializeField] private int clipSize;
     
     public UnityEvent onGunShoot;
@@ -129,11 +128,6 @@ public class Revolver : MonoBehaviour
     {
         yield return new WaitForSeconds(0.1f); //delay to match when gunshot is over
         gunshot.Play();
-    }
-
-    private void animEventDryFire() //ANIMATION EVENT ONLY 
-    {
-        dryFire.Play();
     }
 
     private void OnEnable()

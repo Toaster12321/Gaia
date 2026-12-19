@@ -48,7 +48,8 @@ public class EnemyManager : MonoBehaviour
     {
         foreach (GameObject enemy in enemyList)
         {
-            if (enemy.GetComponent<EnemyStateMachine>().startInSleep)
+            var enemyStateMachine = enemy.GetComponent<EnemyStateMachine>();
+            if (enemyStateMachine.startInSleep || enemyStateMachine.doNotPauseInCutscene)
                 return;
             if (enemy != null)
                 enemy.SetActive(!paused);

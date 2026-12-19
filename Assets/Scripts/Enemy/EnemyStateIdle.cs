@@ -33,7 +33,11 @@ public class EnemyStateIdle : EnemyState
                 Context.Animator.SetBool("sleeping", true);
         }
         else
+        {
             Context.EnemyStateMachine.startInSleep = false;
+            Context.Animator.SetBool("sleeping", false);
+        }
+            
 
 
     }
